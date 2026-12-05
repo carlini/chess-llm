@@ -102,8 +102,9 @@ class ChessLLM:
         next_moves = self.try_moves(board, next_text)
 
         if len(next_moves) == 0:
-            conversation.send_message("player", f"Tried to make an invalid move.")
-            conversation.send_message("spectator", f"Tried to make an invalid move.")
+            if conversation:
+                conversation.send_message("player", f"Tried to make an invalid move.")
+                conversation.send_message("spectator", f"Tried to make an invalid move.")
             return None
 
         if conversation:

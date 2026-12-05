@@ -18,6 +18,7 @@
 import chess
 from chessllm import ChessLLM
 import json
+import random
 
 def main():
 
